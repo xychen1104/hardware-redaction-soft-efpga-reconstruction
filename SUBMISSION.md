@@ -21,7 +21,8 @@
 
 Record the screen demonstration with OBS using `reports/demo_script.md`. The video must show one generation command, correct-bitstream equivalence, wrong-bitstream corruption, `python run_all.py`, and the GitHub repository. Add the final LMS/cloud video URL below before submitting if the MP4 is not accepted directly by the course platform.
 
-**Video URL:** _to be added after recording_
+**Video URL:** https://github.com/xychen1104/hardware-redaction-soft-efpga-reconstruction/releases/tag/v1.0-submission  
+**Video file:** `Xinyue_Chen_Hardware_Redaction_Demo.mkv` (OBS screen recording, approximately 5:35)
 
 ## Reproduction command
 
