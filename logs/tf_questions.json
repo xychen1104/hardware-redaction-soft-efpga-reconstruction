@@ -1,0 +1,15 @@
+{
+  "instructions": "Judge from the code only. Return T or F for each statement.",
+  "items": [
+    {"id": 1, "statement": "The implementation replaces each gate in the marked module with a configurable K-LUT CLB.", "answer_key": true, "paper_basis": "Sec. III-A: marked module is synthesized to LUTs and replaced by eFPGA"},
+    {"id": 2, "statement": "The correct configuration controls both LUT contents and routing selections.", "answer_key": true, "paper_basis": "Sec. II: FPGA configuration programs LUTs and interconnect muxes"},
+    {"id": 3, "statement": "The tool protects the design by inserting XOR key gates while keeping all original equations visible.", "answer_key": false, "paper_basis": "Sec. I/III: critical IP is fully replaced by eFPGA"},
+    {"id": 4, "statement": "The implementation's opt mode performs industrial 22 nm placement, routing, and STA.", "answer_key": false, "paper_basis": "Sec. III/IV physical flow; explicitly outside substitute scope"},
+    {"id": 5, "statement": "The bitstream is stored separately and configuration bits are also represented as BENCH primary inputs for checking.", "answer_key": true, "paper_basis": "Sec. III: bitstream is generated separately; assignment checker contract"},
+    {"id": 6, "statement": "A fixed random seed makes routing candidate ordering and the emitted key deterministic.", "answer_key": true, "paper_basis": "LockForge reproducibility requirement"},
+    {"id": 7, "statement": "The code claims to reproduce the paper's reported RISC-V PPA numbers from a foundry flow.", "answer_key": false, "paper_basis": "Report separates paper reference results from reconstruction"},
+    {"id": 8, "statement": "The complete input BENCH file is assumed to be the designer-marked critical module.", "answer_key": true, "paper_basis": "Designer marks critical IP before fabric generation; BENCH boundary is documented assumption"},
+    {"id": 9, "statement": "The implementation supports cyclic sequential BENCH designs and reproduces CycSAT experiments.", "answer_key": false, "paper_basis": "Explicitly limited to acyclic combinational modules"},
+    {"id": 10, "statement": "The opt mode always emits exactly the same number of configuration bits as generic mode.", "answer_key": false, "paper_basis": "The reconstruction documents different routing candidate pools; the paper itself changes STA constraints rather than requiring equal logical counts"}
+  ]
+}

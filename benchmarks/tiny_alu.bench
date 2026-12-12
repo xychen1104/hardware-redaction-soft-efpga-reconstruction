@@ -1,0 +1,11 @@
+# Designer-marked critical module used for reproducible validation.
+INPUT(a)
+INPUT(b)
+INPUT(sel)
+OUTPUT(y)
+n_and = AND(a, b)
+n_xor = XOR(a, b)
+n_nsel = NOT(sel)
+p0 = AND(n_and, n_nsel)
+p1 = AND(n_xor, sel)
+y = OR(p0, p1)

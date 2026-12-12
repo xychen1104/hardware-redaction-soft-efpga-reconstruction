@@ -1,0 +1,67 @@
+{
+  "equivalent": false,
+  "key_mode": "wrong-bitstream",
+  "mismatches": [
+    {
+      "golden": [
+        1,
+        0
+      ],
+      "input": {
+        "a": 0,
+        "b": 0,
+        "cin": 1
+      },
+      "redacted": [
+        0,
+        0
+      ]
+    },
+    {
+      "golden": [
+        0,
+        1
+      ],
+      "input": {
+        "a": 0,
+        "b": 1,
+        "cin": 1
+      },
+      "redacted": [
+        1,
+        1
+      ]
+    },
+    {
+      "golden": [
+        1,
+        0
+      ],
+      "input": {
+        "a": 1,
+        "b": 0,
+        "cin": 0
+      },
+      "redacted": [
+        0,
+        0
+      ]
+    },
+    {
+      "golden": [
+        0,
+        1
+      ],
+      "input": {
+        "a": 1,
+        "b": 1,
+        "cin": 0
+      },
+      "redacted": [
+        1,
+        1
+      ]
+    }
+  ],
+  "vectors_checked": 8
+}

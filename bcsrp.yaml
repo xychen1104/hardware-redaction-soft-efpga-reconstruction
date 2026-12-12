@@ -1,0 +1,35 @@
+scheme: "Mohan et al. soft-eFPGA redaction (DATE 2021)"
+acceptance:
+  score_min: 8.0
+  tf_min_correct: 8
+  local_runs_must_pass: true
+weights: {B: 0.40, C: 0.30, S: 0.20, R: 0.10}
+B_requirements:
+  - {id: B1, text: "Correct bitstream makes redacted module equivalent to golden module", check: "verify.py exits 0 without --flip"}
+  - {id: B2, text: "A wrong configuration can corrupt an observable output", check: "verify.py exits 0 with a selected --flip"}
+  - {id: B3, text: "Configuration and functional inputs are separate", check: "redacted BENCH has cfg_* INPUTs and key JSON is separate"}
+  - {id: B4, text: "Both generic and design-specific fabric modes remain functionally correct", check: "run_all.py verifies both modes"}
+C_requirements:
+  - {id: C1, text: "Designer identifies a critical module for redaction", check: "README and key assumptions define the input BENCH as the marked module"}
+  - {id: C2, text: "Critical logic is removed rather than protected by XOR key gates", check: "each source gate is mapped to a CLB record; source equations are absent from redacted output"}
+  - {id: C3, text: "Fabric contains K-input LUT logic blocks", check: "each CLB emits 2^K cfg_*_lut bits and a MUX-tree LUT"}
+  - {id: C4, text: "Fabric contains configurable interconnect", check: "each CLB input is fed by a cfg-controlled routing MUX"}
+  - {id: C5, text: "Correct functionality is restored only by configuration", check: "B1 plus B2 evidence"}
+  - {id: C6, text: "Fabric is automatically sized to the marked logic", check: "CLB count equals mapped gate count and route widths follow candidate counts"}
+  - {id: C7, text: "Generic and design-specific optimization variants are represented", check: "--fabric-mode generic|opt changes routing candidate policy and records mode"}
+  - {id: C8, text: "Bitstream is generated and verified reproducibly", check: "key JSON records order, values, seed, and size breakdown"}
+S_requirements:
+  - {id: S1, text: "LUT is an explicit binary MUX tree", check: "inspect Builder.lut and generated _lut_mux nets"}
+  - {id: S2, text: "Switch box is an explicit cfg-selected MUX tree", check: "inspect Builder.select and generated routing nets"}
+  - {id: S3, text: "No original gate drives a redacted output", check: "output is driven from final CLB MUX network"}
+  - {id: S4, text: "Configuration covers LUT contents and routing", check: "bitstream_stats reports both categories > 0"}
+R_requirements:
+  - {id: R1, text: "Fixed CLI and deterministic seed", check: "documented command repeated by tests"}
+  - {id: R2, text: "No third-party runtime dependency", check: "python -m unittest discover -s tests -v"}
+  - {id: R3, text: "Evidence is machine-readable", check: "JSON key and verification reports under reports/results"}
+penalties:
+  - {id: P1, severity: 3, text: "Generic XOR/XNOR key-gate locking replaces programmable fabric"}
+  - {id: P2, severity: 3, text: "Correct bitstream is not equivalent to golden"}
+  - {id: P3, severity: 2, text: "No programmable routing or no LUT configuration"}
+  - {id: P4, severity: 2, text: "Original critical equations remain directly visible"}
+  - {id: P5, severity: 1, text: "Seed, parameters, assumptions, or bitstream statistics missing"}

@@ -1,0 +1,90 @@
+{
+  "overall": "PASS",
+  "runs": [
+    {
+      "benchmark": "tiny_alu",
+      "mode": "generic",
+      "generation": {
+        "status": "ok",
+        "clbs": 6,
+        "configuration_bits": 177,
+        "mode": "generic"
+      },
+      "correct_equivalent": true,
+      "wrong_equivalent": false,
+      "bitstream_stats": {
+        "after_design_specific_timing_optimization": 177,
+        "after_fabric_sizing": 177,
+        "constant_anchor_bits": 1,
+        "lut_configuration_bits": 96,
+        "note": "Within this artifact, later timing-optimization stages do not rewrite its bitstream. Generic and opt artifacts may still differ because the documented proxy uses different routing candidate pools.",
+        "raw_configuration_bits": 177,
+        "routing_configuration_bits": 80
+      }
+    },
+    {
+      "benchmark": "tiny_alu",
+      "mode": "opt",
+      "generation": {
+        "status": "ok",
+        "clbs": 6,
+        "configuration_bits": 170,
+        "mode": "opt"
+      },
+      "correct_equivalent": true,
+      "wrong_equivalent": false,
+      "bitstream_stats": {
+        "after_design_specific_timing_optimization": 170,
+        "after_fabric_sizing": 170,
+        "constant_anchor_bits": 1,
+        "lut_configuration_bits": 96,
+        "note": "Within this artifact, later timing-optimization stages do not rewrite its bitstream. Generic and opt artifacts may still differ because the documented proxy uses different routing candidate pools.",
+        "raw_configuration_bits": 170,
+        "routing_configuration_bits": 73
+      }
+    },
+    {
+      "benchmark": "full_adder",
+      "mode": "generic",
+      "generation": {
+        "status": "ok",
+        "clbs": 7,
+        "configuration_bits": 209,
+        "mode": "generic"
+      },
+      "correct_equivalent": true,
+      "wrong_equivalent": false,
+      "bitstream_stats": {
+        "after_design_specific_timing_optimization": 209,
+        "after_fabric_sizing": 209,
+        "constant_anchor_bits": 1,
+        "lut_configuration_bits": 112,
+        "note": "Within this artifact, later timing-optimization stages do not rewrite its bitstream. Generic and opt artifacts may still differ because the documented proxy uses different routing candidate pools.",
+        "raw_configuration_bits": 209,
+        "routing_configuration_bits": 96
+      }
+    },
+    {
+      "benchmark": "full_adder",
+      "mode": "opt",
+      "generation": {
+        "status": "ok",
+        "clbs": 7,
+        "configuration_bits": 208,
+        "mode": "opt"
+      },
+      "correct_equivalent": true,
+      "wrong_equivalent": false,
+      "bitstream_stats": {
+        "after_design_specific_timing_optimization": 208,
+        "after_fabric_sizing": 208,
+        "constant_anchor_bits": 1,
+        "lut_configuration_bits": 112,
+        "note": "Within this artifact, later timing-optimization stages do not rewrite its bitstream. Generic and opt artifacts may still differ because the documented proxy uses different routing candidate pools.",
+        "raw_configuration_bits": 208,
+        "routing_configuration_bits": 95
+      }
+    }
+  ],
+  "unit_tests": "test_correct_bitstream_equivalence (test_redaction.RedactionTests) ... ok\ntest_deterministic_seed (test_redaction.RedactionTests) ... ok\ntest_structure_and_stats (test_redaction.RedactionTests) ... ok\ntest_wrong_lut_bit_corrupts_output (test_redaction.RedactionTests) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.212s\n\nOK"
+}

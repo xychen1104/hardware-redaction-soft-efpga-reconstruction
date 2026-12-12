@@ -1,0 +1,20 @@
+{
+  "equivalent": false,
+  "key_mode": "wrong-bitstream",
+  "mismatches": [
+    {
+      "golden": [
+        0
+      ],
+      "input": {
+        "a": 0,
+        "b": 1,
+        "sel": 0
+      },
+      "redacted": [
+        1
+      ]
+    }
+  ],
+  "vectors_checked": 8
+}
