@@ -4,3 +4,4 @@ __pycache__/
 demo_redacted.bench
 demo_key.json
 work/
+outputs/
