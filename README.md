@@ -69,4 +69,4 @@ The current parser supports acyclic combinational BENCH using BUF, NOT, AND, NAN
 - [x] Independent code-only judge response (final re-judgment: 9.4/10 and 10/10 T/F; original review preserved)
 - [x] Record/upload five-minute OBS demo: [GitHub Release v1.0-submission](https://github.com/xychen1104/hardware-redaction-soft-efpga-reconstruction/releases/tag/v1.0-submission)
 
-The 5:35 OBS recording is attached to the GitHub Release as `Xinyue_Chen_Hardware_Redaction_Demo.mkv` because it exceeds GitHub's normal 100 MB repository-file limit.
+The replacement OBS recording is attached to the GitHub Release as `Xinyue_Chen_Hardware_Redaction_Demo.mkv` because it exceeds GitHub's normal 100 MB repository-file limit. It presents only the 1920×1080 full-screen demo page; OBS/ChatGPT chrome and the mouse pointer are excluded from capture.
