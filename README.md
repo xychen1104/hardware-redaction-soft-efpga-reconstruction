@@ -2,6 +2,8 @@
 
 Reproducible, dependency-free reconstruction of P. Mohan et al., **“Hardware Redaction via Designer-Directed Fine-Grained eFPGA Insertion,”** DATE 2021, DOI [10.23919/DATE51398.2021.9473910](https://doi.org/10.23919/DATE51398.2021.9473910).
 
+Repository: <https://github.com/xychen1104/hardware-redaction-soft-efpga-reconstruction>
+
 The project replaces a designer-marked combinational BENCH module with a small soft-eFPGA model: K-LUT CLBs plus programmable MUX switch boxes. The correct bitstream restores the original function; a wrong bitstream is checked for observable corruption. This is the open-source substitute explicitly allowed by the assignment when OpenFPGA/VTR is out of reach.
 
 ## Quick start
